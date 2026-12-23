@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f6f3ec;
+  --bg-surface: #faf8f3;
+  --bg-surface-muted: #efeae0;
+  --border-hairline: #ded8cb;
+  --border-strong: #c8bfae;
+  --ink-primary: #1c1b18;
+  --ink-secondary: #4a463f;
+  --ink-muted: #6b655b;
+  --accent-forest: #1e4d3b;
+  --accent-forest-hover: #163a2c;
+  --accent-forest-tint: #ebf1ee;
+  --dot-available: #2f6f4e;
+  --dot-borrowed: #b4691e;
+  --status-error: #9e2a2b;
+  --status-error-bg: #f8eeee;
+  --status-error-border: #dfbcbc;
+
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+
+  code,
+  pre,
+  .font-mono-code {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Placed in @layer components so Tailwind utility classes (hidden, lg:hidden, etc.) always win cleanly */
+@layer components {
+  .editorial-surface {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: 2px;
+  }
+
+  .editorial-input {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: 2px;
+    color: var(--ink-primary);
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+    width: 100%;
+    transition: border-color 150ms ease;
+  }
+
+  .editorial-input:focus {
+    outline: none;
+    border-color: var(--accent-forest);
+  }
+
+  .editorial-input[aria-invalid="true"] {
+    border-color: var(--status-error);
+  }
+
+  .btn-forest {
+    background-color: var(--accent-forest);
+    color: #faf8f3;
+    border: 1px solid var(--accent-forest);
+    border-radius: 2px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+
+  .btn-forest:hover:not(:disabled) {
+    background-color: var(--accent-forest-hover);
+  }
+
+  .btn-forest:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: var(--ink-primary);
+    border: 1px solid var(--border-hairline);
+    border-radius: 2px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.5rem 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .btn-outline:hover:not(:disabled) {
+    background-color: var(--bg-surface);
+    border-color: var(--border-strong);
+  }
+
+  .btn-outline:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-danger-outline {
+    background-color: transparent;
+    color: var(--status-error);
+    border: 1px solid var(--status-error-border);
+    border-radius: 2px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.5rem 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+
+  .btn-danger-outline:hover:not(:disabled) {
+    background-color: var(--status-error-bg);
+  }
+
+  /* Flat ruled table */
+  .editorial-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+  }
+
+  .editorial-table thead th {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .editorial-table tbody td {
+    padding: 0.8rem 0.75rem;
+    border-bottom: 1px solid var(--border-hairline);
+    vertical-align: middle;
+  }
+
+  .editorial-table tbody tr:hover {
+    background-color: var(--bg-surface);
+  }
+
+  /* Responsive CSS Grid shells */
+  .public-catalog-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .public-book-entries-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--border-hairline);
+    border-left: 1px solid var(--border-hairline);
+  }
+
+  .public-book-entry-cell {
+    border-right: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+    padding: 1.35rem 1.4rem;
+  }
+
+  .public-detail-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .admin-shell-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+  }
+
+  .admin-shell-grid--collapsed {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1023px) {
+  .public-catalog-grid,
+  .public-detail-grid,
+  .admin-shell-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .public-book-entries-grid {
+    grid-template-columns: 1fr;
+  }
+}
