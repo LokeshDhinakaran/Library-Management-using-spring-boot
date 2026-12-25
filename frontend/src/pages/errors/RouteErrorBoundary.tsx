@@ -16,8 +16,8 @@ export function RouteErrorBoundary() {
   } else if (error) {
     const parsed = parseApiError(error);
     statusCode = parsed.status;
-    title = parsed.error;
-    message = parsed.message;
+    title = String(parsed.error);
+    message = String(parsed.message);
   }
 
   return (

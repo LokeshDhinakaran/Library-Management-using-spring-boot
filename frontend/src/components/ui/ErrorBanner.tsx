@@ -31,7 +31,7 @@ export function ErrorBanner({ error, title, onRetry }: ErrorBannerProps) {
               borderRadius: '2px',
             }}
           >
-            {parsed.status} {parsed.error}
+            {String(parsed.status)} {String(parsed.error)}
           </span>
           <span className="text-sm font-semibold text-[var(--status-error)]">
             {title ?? 'Request could not be completed'}
@@ -39,18 +39,18 @@ export function ErrorBanner({ error, title, onRetry }: ErrorBannerProps) {
         </div>
         {parsed.timestamp && (
           <span className="font-mono-code text-[11px] text-[var(--ink-muted)]">
-            {parsed.timestamp}
+            {String(parsed.timestamp)}
           </span>
         )}
       </div>
 
-      <p className="mt-2.5 text-sm text-[var(--ink-primary)]">{parsed.message}</p>
+      <p className="mt-2.5 text-sm text-[var(--ink-primary)]">{String(parsed.message)}</p>
 
       {fieldEntries.length > 0 && (
         <ul className="mt-2.5 space-y-1 text-xs text-[var(--status-error)] list-disc list-inside">
           {fieldEntries.map(([field, msg]) => (
             <li key={field}>
-              <span className="font-mono-code font-medium">{field}</span>: {msg}
+              <span className="font-mono-code font-medium">{field}</span>: {String(msg)}
             </li>
           ))}
         </ul>

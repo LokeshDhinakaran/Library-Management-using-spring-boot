@@ -33,6 +33,21 @@ const ERROR_COPY: Record<
   },
 };
 
+function safeStr(val: unknown): string | undefined {
+  if (typeof val === 'string') return val;
+  if (typeof val === 'number' || typeof val === 'boolean') return String(val);
+  if (val && typeof val === 'object') {
+    const obj = val as Record<string, unknown>;
+    if (typeof obj.message === 'string') return obj.message;
+    try {
+      return JSON.stringify(val);
+    } catch {
+      return undefined;
+    }
+  }
+  return undefined;
+}
+
 export function ErrorPage({ code }: ErrorPageProps) {
   const location = useLocation();
   const navigate = useNavigate();
@@ -40,31 +55,37 @@ export function ErrorPage({ code }: ErrorPageProps) {
   const apiError = state?.apiError;
   const copy = ERROR_COPY[code];
 
+  const errorTag = safeStr(apiError?.error) ?? copy.title;
+  const errorMessage = safeStr(apiError?.message) ?? copy.subtitle;
+  const fieldEntries =
+    apiError?.fieldErrors && typeof apiError.fieldErrors === 'object'
+      ? Object.entries(apiError.fieldErrors)
+      : [];
+
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-5 py-12 bg-[var(--bg-canvas)]">
       <div className="max-w-xl w-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-8 rounded-[2px]">
         <div className="flex items-center justify-between gap-4 pb-4 border-b border-[var(--border-hairline)]">
           <StatusDot tone="error" label={`HTTP ${code}`} />
-          <TagChip>{apiError?.error ?? copy.title}</TagChip>
+          <TagChip>{errorTag}</TagChip>
         </div>
 
         <p className="font-editorial text-6xl font-normal text-[var(--ink-primary)] mt-6 leading-none">
           {code}
         </p>
         <h1 className="text-2xl font-medium text-[var(--ink-primary)] mt-3">{copy.title}</h1>
-        <p className="text-sm text-[var(--ink-secondary)] mt-2 leading-relaxed">
-          {apiError?.message ?? copy.subtitle}
-        </p>
+        <p className="text-sm text-[var(--ink-secondary)] mt-2 leading-relaxed">{errorMessage}</p>
 
-        {apiError && Object.keys(apiError.fieldErrors).length > 0 && (
+        {fieldEntries.length > 0 && (
           <div className="mt-4 p-3 border border-[var(--status-error-border)] bg-[var(--status-error-bg)] rounded-[2px]">
             <p className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--status-error)] mb-1.5">
               Field Errors
             </p>
             <ul className="space-y-1 text-xs text-[var(--status-error)]">
-              {Object.entries(apiError.fieldErrors).map(([field, msg]) => (
+              {fieldEntries.map(([field, msg]) => (
                 <li key={field}>
-                  <span className="font-mono-code font-medium">{field}</span>: {msg}
+                  <span className="font-mono-code font-medium">{field}</span>:{' '}
+                  {safeStr(msg) ?? 'Invalid value'}
                 </li>
               ))}
             </ul>
